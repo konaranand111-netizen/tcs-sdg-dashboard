@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TCS SDG Dashboard | Sustainability Platform</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(to right, #0b3d91, #1e5ed6);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* SECTIONS */
+section {
+    padding: 20px;
+    margin: 15px;
+    background: white;
+    border-radius: 8px;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* CARDS */
+.card {
+    background: #e3eafc;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: #c7d6ff;
+    transform: scale(1.05);
+}
+
+/* INFO */
+#info {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    background: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+footer a {
+    color: #4da6ff;
+    text-decoration: none;
+    margin: 0 5px;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TCS SDG Dashboard</h1>
+    <p class="subtitle">Sustainability | ESG | SDG Monitoring Platform</p>
+</header>
+
+<section>
+<h2>About</h2>
+<p>Tata Consultancy Services (TCS) aligns its sustainability initiatives with the United Nations Sustainable Development Goals (SDGs).</p>
+<p>This dashboard visualizes how TCS contributes to global sustainability through ESG and SDG frameworks.</p>
+</section>
+
+<section>
+<h2>Click an SDG to View Comparison</h2>
+<div class="grid">
+
+<div class="card" onclick="updateChart(70,85,'No Poverty')">1. No Poverty</div>
+<div class="card" onclick="updateChart(60,80,'Zero Hunger')">2. Zero Hunger</div>
+<div class="card" onclick="updateChart(75,90,'Good Health')">3. Good Health</div>
+<div class="card" onclick="updateChart(80,95,'Education')">4. Education</div>
+<div class="card" onclick="updateChart(65,85,'Gender Equality')">5. Gender Equality</div>
+<div class="card" onclick="updateChart(70,88,'Clean Water')">6. Clean Water</div>
+<div class="card" onclick="updateChart(68,82,'Clean Energy')">7. Clean Energy</div>
+<div class="card" onclick="updateChart(72,90,'Economic Growth')">8. Economic Growth</div>
+<div class="card" onclick="updateChart(85,95,'Innovation')">9. Innovation</div>
+<div class="card" onclick="updateChart(60,80,'Reduced Inequality')">10. Reduced Inequality</div>
+<div class="card" onclick="updateChart(75,90,'Sustainable Cities')">11. Cities</div>
+<div class="card" onclick="updateChart(70,85,'Consumption')">12. Consumption</div>
+<div class="card" onclick="updateChart(78,92,'Climate Action')">13. Climate</div>
+<div class="card" onclick="updateChart(65,80,'Life Below Water')">14. Water Life</div>
+<div class="card" onclick="updateChart(68,83,'Life on Land')">15. Land Life</div>
+<div class="card" onclick="updateChart(80,95,'Peace')">16. Peace</div>
+<div class="card" onclick="updateChart(90,100,'Partnerships')">17. Partnerships</div>
+
+</div>
+</section>
+
+<section>
+<h2>SDG Comparison Chart</h2>
+<canvas id="chart"></canvas>
+
+<p id="info">Click any SDG to see details</p>
+
+<div style="margin-top:20px;">
+    <div style="background:#ddd; border-radius:5px;">
+        <div id="progressBar" style="height:20px; width:0%; background:green; border-radius:5px;"></div>
+    </div>
+</div>
+
+</section>
+
+<section>
+<h2>References</h2>
+<ul>
+<li>United Nations - Sustainable Development Goals</li>
+<li>TCS Official Sustainability Reports</li>
+<li>ESG Framework Documentation</li>
+</ul>
+</section>
+
+<footer>
+    <p>© 2026 TCS SDG Dashboard</p>
+    <p>
+        <a href="#">Privacy Policy</a> | 
+        <a href="#">Sustainability Report</a> | 
+        <a href="#">Contact</a>
+    </p>
+</footer>
+
+<script>
+let chart;
+
+window.onload = function () {
+    const ctx = document.getElementById('chart').getContext('2d');
+
+    chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Achieved', 'Target'],
+            datasets: [{
+                label: 'Select an SDG',
+                data: [0, 0],
+                backgroundColor: ['green', 'gray']
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+};
+
+function updateChart(achieved, target, label) {
+    if (!chart) return;
+
+    chart.data.datasets[0].data = [achieved, target];
+    chart.data.datasets[0].label = label;
+    chart.update();
+
+    document.getElementById("info").innerText =
+        label + ": Achieved " + achieved + "% | Target " + target + "%";
+
+    document.getElementById("progressBar").style.width = achieved + "%";
+}
+</script>
+
+</body>
+</html>
